@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iwX27VRotHPLGL6t5d/SzZsd7Jpn9zyKIo5oBdxm3wY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://bandcamp.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrew Abboushi</title>
+<meta name="description" content="Andrew Abboushi — Pittsburgh-based musician, producer, and multi-instrumentalist. Ambient, cinematic, neo-classical and beyond.">
+<link rel="canonical" href="https://andrewabboushi.com/music.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrew Abboushi">
+<meta property="og:description" content="Pittsburgh-based musician, producer, and multi-instrumentalist.">
+<meta property="og:url" content="https://andrewabboushi.com/music.html">
+<meta name="theme-color" content="#F7F4EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F4EF'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%236B1E2E' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%236B1E2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@400;500&family=Sono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #F7F4EF;
+    --mist: #EBE6DD;
+    --stone: #6B6058;
+    --ink: #1A1A1A;
+    --ink-light: #5A524B;
+    --burgundy: #6B1E2E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--white);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: none; }
+  }
+
+  .cursor {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--burgundy);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: none;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--burgundy);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.18s ease, height 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+    opacity: 0.45;
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cursor, .cursor-ring { display: block; }
+  }
+
+  /* SPLASH */
+  .splash {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .mon-outer {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(70vw, 580px);
+    height: min(70vw, 580px);
+    border: 1px solid var(--stone);
+    border-radius: 50%;
+    opacity: 0;
+    animation: fadeIn 3s ease 0.3s forwards;
+  }
+
+  .mon-inner {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(62vw, 510px);
+    height: min(62vw, 510px);
+    border: 1px solid var(--mist);
+    border-radius: 50%;
+    opacity: 0;
+    animation: fadeIn 3s ease 0.6s forwards;
+  }
+
+  .corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    animation: fadeIn 2s ease 0.4s forwards;
+  }
+  .corner-tl { top: 36px; left: 36px; border-top: 1px solid var(--burgundy); border-left: 1px solid var(--burgundy); }
+  .corner-tr { top: 36px; right: 36px; border-top: 1px solid var(--burgundy); border-right: 1px solid var(--burgundy); }
+  .corner-bl { bottom: 36px; left: 36px; border-bottom: 1px solid var(--burgundy); border-left: 1px solid var(--burgundy); }
+  .corner-br { bottom: 36px; right: 36px; border-bottom: 1px solid var(--burgundy); border-right: 1px solid var(--burgundy); }
+
+  .side-left {
+    position: absolute;
+    left: 40px; top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--stone);
+    opacity: 0;
+    animation: fadeIn 2.5s ease 1.4s forwards;
+  }
+
+  .side-right {
+    position: absolute;
+    right: 40px; top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-family: 'Sono', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--stone);
+    opacity: 0;
+    animation: fadeIn 2.5s ease 1.6s forwards;
+  }
+
+  .splash-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .splash-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 72px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0;
+    animation: riseIn 1.8s ease 0.7s forwards;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .splash-kanji {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(12px, 1.3vw, 15px);
+    letter-spacing: 0.45em;
+    color: var(--stone);
+    opacity: 0;
+    animation: riseIn 1.8s ease 1s forwards;
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .splash-rule {
+    width: 0;
+    height: 1px;
+    background: var(--burgundy);
+    margin: 0 auto 32px;
+    opacity: 0;
+    animation: expandRule 1.2s ease 1.3s forwards;
+  }
+
+  .splash-descriptor {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(16px, 1.8vw, 20px);
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    opacity: 0;
+    animation: riseIn 1.8s ease 1.5s forwards;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 2s ease 2.4s forwards;
+  }
+
+  .scroll-indicator span {
+    font-family: 'Sono', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--burgundy), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* STRIPS */
+  .strip { width: 100%; padding: 100px 8vw; }
+  .strip-white { background-color: var(--white); }
+  .strip-mist { background-color: var(--mist); }
+
+  .strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .js .strip-text, .js .strip-audio, .js .press-block {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .strip-text.visible, .strip-audio.visible, .press-block.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .strip-label {
+    font-family: 'Sono', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .strip-rule {
+    width: 32px;
+    height: 1px;
+    background: var(--burgundy);
+    margin-bottom: 28px;
+  }
+
+  .strip-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .strip-text p + p { margin-top: 20px; }
+
+  .press-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.75;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .press-attribution {
+    font-family: 'Sono', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+  }
+
+  .press-source {
+    font-family: 'Sono', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--stone);
+    margin-top: 5px;
+  }
+
+  .audio-label {
+    font-family: 'Sono', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--stone);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .strip-audio iframe { width: 100%; height: 120px; border: 0; border-radius: 2px; display: block; }
+
+  /* FOOTER */
+  .footer {
+    background-color: var(--ink);
+    padding: 64px 8vw;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #B5AA9F;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .footer-rule {
+    width: 24px;
+    height: 1px;
+    background: var(--burgundy);
+    margin: 0 auto 16px;
+  }
+
+  .footer-contact {
+    font-family: 'Sono', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: #A2968B;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-contact:hover { color: var(--white); }
+
+  .footer-year {
+    display: block;
+    font-family: 'Sono', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: #908479;
+    margin-top: 24px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes expandRule {
+    from { opacity: 0; width: 0; }
+    to { opacity: 1; width: 40px; }
+  }
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .strip-inner { grid-template-columns: 1fr; gap: 48px; }
+    .strip { padding: 72px 6vw; }
+    .footer { padding: 48px 6vw; }
+    .footer-name { font-size: 13px; letter-spacing: 0.22em; }
+    .side-left, .side-right { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- SPLASH -->
+<section class="splash">
+  <div class="mon-outer"></div>
+  <div class="mon-inner"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+  <div class="side-left" aria-hidden="true">音楽家　·　思想家　·　制作者</div>
+  <div class="side-right">Pittsburgh &nbsp;·&nbsp; MMXXVI</div>
+  <div class="splash-content">
+    <h1 class="splash-name">Andrew Abboushi</h1>
+    <span class="splash-kanji">ア ン ド リ ュ ー &nbsp;·&nbsp; ア ボ ウ シ</span>
+    <div class="splash-rule"></div>
+    <span class="splash-descriptor">Musician &nbsp;·&nbsp; Producer &nbsp;·&nbsp; Engineer</span>
+  </div>
+  <div class="scroll-indicator">
+    <span>Listen</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<main>
+<!-- STRIP 1 — On Music + The Conspirator -->
+<section class="strip strip-mist">
+  <div class="strip-inner">
+    <div class="strip-text">
+      <h2 class="strip-label">On Music</h2>
+      <div class="strip-rule"></div>
+      <p>Music is, at its core, a study in three dimensions simultaneously — rhythm as a relationship with time, harmony as a relationship with emotion, melody as a relationship with expression. Where language separates idea from feeling, music collapses that distance entirely. The two arrive together, or not at all.</p>
+      <p>It also serves something immediate and practical. Music brings people to their feet — in cathedrals and concert halls, in headphones on a morning run, in the quiet of a room that needed filling. It gives emotional weight to ordinary stretches of life. It fuels and it soothes, often within the same track. That music can do all of this at once — can be intellectually rigorous and physically visceral and privately comforting simultaneously — is precisely what makes it worth the devotion.</p>
+    </div>
+    <div class="strip-audio">
+      <span class="audio-label">Now Playing</span>
+      <iframe title="Are You Bored? (LP) — Bandcamp player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" src="https://bandcamp.com/EmbeddedPlayer/album=3217221249/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/track=693490143/transparent=true/"><a href="https://andrewabboushi.bandcamp.com/album/are-you-bored-lp">Are You Bored? (LP) by Andrew Abboushi</a></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP 2 — Kitty Hawk + Press -->
+<section class="strip strip-white">
+  <div class="strip-inner">
+    <div class="strip-audio">
+      <span class="audio-label">From the Record</span>
+      <iframe title="Kitty Hawk (EP) — Bandcamp player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" src="https://bandcamp.com/EmbeddedPlayer/album=2570937986/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/track=3774289422/transparent=true/"><a href="https://andrewabboushi.bandcamp.com/album/kitty-hawk-ep">Kitty Hawk (EP) by Andrew Abboushi</a></iframe>
+    </div>
+    <div class="press-block">
+      <h2 class="strip-label">Press</h2>
+      <div class="strip-rule"></div>
+      <p class="press-quote">Pittsburgh producer Andrew Abboushi creates worlds that go beyond his synthesizer. Album opener and highlight "The First Wise Man" starts out with minimal dollops of synth and guitar before building into an oscillating progression that drops out at odd moments. Individual silences expand, giving the sensation of a machine slowly swallowing up space. Finally, digitized drum, piano, and guitar noisily overwhelms everything else. When the initial piano returns, it's accompanied by an entire orchestra — just one stunning moment from an EP full of them.</p>
+      <p class="press-attribution">Hubert Adjei-Kontoh</p>
+      <p class="press-source">Pitchfork &nbsp;·&nbsp; Great Records You May Have Missed</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP 3 — The Artist + The Climber -->
+<section class="strip strip-mist">
+  <div class="strip-inner">
+    <div class="strip-text">
+      <h2 class="strip-label">The Artist</h2>
+      <div class="strip-rule"></div>
+      <p>Andrew Abboushi plays guitar, synthesizer, and bass. He produces, engineers, and arranges his own work — every element, every decision, from first note to final mix.</p>
+      <p>His deepest influences are architectural. The conviction that form and function can exist in spiritual union — that structure and atmosphere are not in opposition but expressions of the same impulse — shapes his music more than any record ever has.</p>
+      <p>The work lives in contrast. Restraint against power. Purity against obscurity. Precision and improvisation held in the same breath. Organic harmony is never imposed — it is arrived at, often through knowing when to stop rather than when to continue.</p>
+      <p>What results doesn't belong to any single tradition. Emo and math rock, neo-classical, ambient, cinematic, blues, soul, folk — these are materials, not allegiances. The music lives in the spaces between them.</p>
+    </div>
+    <div class="strip-audio">
+      <span class="audio-label">Now Playing</span>
+      <iframe title="Are You Bored? (LP) — Bandcamp player, second track" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" src="https://bandcamp.com/EmbeddedPlayer/album=3217221249/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=small/track=1909030656/transparent=true/"><a href="https://andrewabboushi.bandcamp.com/album/are-you-bored-lp">Are You Bored? (LP) by Andrew Abboushi</a></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span class="footer-name">Andrew Abboushi</span>
+  <div class="footer-rule"></div>
+  <!--<a href="mailto:contact@andrewabboushi.com" class="footer-contact">contact@andrewabboushi.com</a>-->
+  <span class="footer-year">MMXXVI</span>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  const revealEls = document.querySelectorAll('.strip-text, .strip-audio, .press-block');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
